@@ -1,7 +1,15 @@
 # .gitignore file for QGIS dev environment
 
 pgservice.conf
-qgis_profiles/*
+
+# QGIS profiles are shared in this repo, but private/generated files are not
+qgis/qgis_profiles/**/qgis-auth.db
+qgis/qgis_profiles/**/user-history.db
+qgis/qgis_profiles/**/oauth2-cache/
+qgis/qgis_profiles/profiles/profiles.ini
+__pycache__/
+*.pyc
+qgis/misc/*.log
 
 # End of QGIS dev environment .gitignore
 

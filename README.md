@@ -17,9 +17,18 @@ This repo is based on a gisdb repo that also includes PostGIS database, which is
 
 ## Instructions:
 1. Download this repo
-2. modify qgis/dev/qgis_start.cmd files as needed
+2. modify qgis/dev/qgis_start_*.cmd files as needed (QGIS version, exe path and profile name at the top)
 3. modify other parameters as needed
-4. run qgis_start.cmd
+4. run qgis/dev/qgis_start_3.cmd, qgis_start_3_admin.cmd, qgis_start_4.cmd or qgis_start_4_admin.cmd
+
+Folder structure used by the start scripts (paths are relative to the `qgis` folder):
+- `qgis_profiles/profiles/<profile>`: QGIS profiles (`kayttaja` and `admin`). QGIS always reads profiles from a `profiles` subfolder of `QGIS_CUSTOM_CONFIG_PATH`.
+- `parameters/qgis_global_settings.ini`: global settings
+- `parameters/custom_python.py`: run at startup with `--code` (after the main window exists, so `iface` is available)
+- `parameters/qgis_customization.ini`: optional UI customization file (`nogui` parameter skips it)
+- `dev/pgservice.conf`: optional database service file (see `sample_pgservice.conf`)
+
+QGIS 3 uses `QGIS/QGIS3.ini` and QGIS 4 uses `QGIS/QGIS4.ini` inside the same profile folder, so the versions keep separate settings but share plugins.
 
 ## Hands-on user instructions for end users
 See documentation for versioned QGIS setup ("QGIS keskitetty asennus") in Google Drive (search yourself).
